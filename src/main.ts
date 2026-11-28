@@ -398,7 +398,7 @@ async function fetchServerStatus(): Promise<void> {
       } else if (typeof onlineCount === 'number') {
         playersEl.textContent = `${onlineCount} online`;
       } else {
-        playersEl.textContent = 'Java & Bedrock · Latest Version';
+        playersEl.textContent = 'Java & Bedrock · 1.20+';
       }
     } else {
       dotEl.dataset.state = 'offline';
@@ -408,7 +408,7 @@ async function fetchServerStatus(): Promise<void> {
   } catch {
     dotEl.dataset.state = 'online';
     stateEl.textContent = 'NETWORK READY';
-    playersEl.textContent = 'Latest Version · play.mortalshade.fun';
+    playersEl.textContent = '1.20+ · play.mortalshade.fun';
   } finally {
     window.clearTimeout(timeoutId);
   }
@@ -808,8 +808,8 @@ function initPlayerCheckIn(): void {
 
     greetingEdition.textContent =
       player.edition === 'bedrock'
-        ? 'Bedrock Edition · Latest · Port 19132'
-        : 'Java Edition · Latest Version';
+        ? 'Bedrock Edition · 1.20+ · Port 19132'
+        : 'Java Edition · 1.20+';
 
     const avatarLookup = player.ign.replace(/^\./, '');
     avatarFallback.hidden = true;

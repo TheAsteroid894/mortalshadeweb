@@ -40,11 +40,11 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
         ],
       },
       {
-        heading: '03. DualFactions Rules',
+        heading: '03. Bedwars Rules',
         bullets: [
-          'Lag machines, intentional entity cramming, or oversized redstone clocks designed to degrade server tick rate during raids are forbidden.',
-          'Keep base defenses and raiding cannons within posted server limits so faction warfare stays responsive for both sides.',
-          'Faction insiding is discouraged and disputes involving griefed shared chests are moderated only when exploits or staff impersonation occur.',
+          'Cross-teaming between opposing squads or intentionally feeding kills and resources to rival islands is strictly prohibited.',
+          'Team griefing — including breaking your own bed defenses, trapping teammates, or sabotaging island generators — is punishable.',
+          'Stalling matches indefinitely out of combat bounds or exploiting map barriers is forbidden.',
         ],
       },
       {
@@ -90,7 +90,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '03. Fair Play & Access',
         paragraphs: [
-          'MortalShade operates strictly as a community gameplay network with no paid gameplay advantages. Access to Lifesteal, DualFactions, PvP, and Survival is provided on an as-is basis.',
+          'MortalShade operates strictly as a community gameplay network with no paid gameplay advantages. Access to Lifesteal, Bedwars, PvP, and Survival is provided on an as-is basis.',
           'Staff reserve the right to restrict, mute, suspend, or remove any account that violates Server Rules, disrupts network stability, or harms the community.',
         ],
       },

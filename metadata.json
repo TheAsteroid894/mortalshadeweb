@@ -1,6 +1,6 @@
 {
   "name": "MortalShade",
-  "description": "MortalShade Minecraft Network — Lifesteal, DualFactions, PvP, and Survival on Java & Bedrock. Connect at play.mortalshade.fun.",
+  "description": "MortalShade Minecraft Network — Lifesteal, Bedwars, PvP, and Survival on Java & Bedrock (1.20+). Connect at play.mortalshade.fun.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
