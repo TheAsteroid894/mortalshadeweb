@@ -12,7 +12,7 @@ export interface LegalDocument {
   sections: LegalSection[];
 }
 
-export const DISCORD_INVITE_URL = 'https://invites.gg/mortalshade';
+export const DISCORD_INVITE_URL = 'https://discord.gg/mortalshade';
 
 export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
   rules: {

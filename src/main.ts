@@ -1151,7 +1151,7 @@ function initScrollChoreography(): void {
     { id: 'gamemodes', num: '02 / 05', name: 'THE REALMS', el: document.getElementById('gamemodes') },
     { id: 'join', num: '03 / 05', name: 'GATEWAY', el: joinSection },
     { id: 'staff', num: '04 / 05', name: 'THE COUNCIL', el: document.getElementById('staff') },
-    { id: 'community', num: '05 / 05', name: 'SANCTUM', el: document.getElementById('community') },
+    { id: 'partnerships', num: '05 / 05', name: 'PARTNERSHIPS', el: document.getElementById('partnerships') },
   ];
 
   const cardDrawn = new WeakSet<HTMLElement>();
@@ -1284,14 +1284,26 @@ function initScrollChoreography(): void {
           gateRight.style.opacity = gateOpacity.toFixed(3);
         }
 
-        const stageScale = 1 - heroP * 0.06;
-        const stageY = heroP * -74;
-        const stageOpacity = clamp01(1 - heroP * 1.35);
-        const stageBlur = heroP > 0.12 ? (heroP - 0.12) * 7.5 : 0;
+        const isDesktopSticky = vw >= 900;
+        const checkinBar = document.getElementById('checkin-bar');
+        const isTypingCheckin = Boolean(
+          checkinBar && document.activeElement && checkinBar.contains(document.activeElement)
+        );
 
-        heroStage.style.transform = `translate3d(0, ${stageY.toFixed(1)}px, 0) scale(${stageScale.toFixed(4)})`;
-        heroStage.style.opacity = stageOpacity.toFixed(3);
-        heroStage.style.filter = stageBlur > 0.08 ? `blur(${stageBlur.toFixed(2)}px)` : 'none';
+        if (isDesktopSticky && !isTypingCheckin) {
+          const stageScale = 1 - heroP * 0.06;
+          const stageY = heroP * -74;
+          const stageOpacity = clamp01(1 - heroP * 1.35);
+          const stageBlur = heroP > 0.16 ? (heroP - 0.16) * 7.5 : 0;
+
+          heroStage.style.transform = `translate3d(0, ${stageY.toFixed(1)}px, 0) scale(${stageScale.toFixed(4)})`;
+          heroStage.style.opacity = stageOpacity.toFixed(3);
+          heroStage.style.filter = stageBlur > 0.08 ? `blur(${stageBlur.toFixed(2)}px)` : 'none';
+        } else {
+          heroStage.style.transform = 'none';
+          heroStage.style.opacity = '1';
+          heroStage.style.filter = 'none';
+        }
 
         if (heroScrollCue && !heroScrollCue.classList.contains('is-engaging')) {
           const cueOpacity = clamp01(0.85 - heroP * 4.5);
