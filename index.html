@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MortalShade — Minecraft Network</title>
+    <meta
+      name="description"
+      content="MortalShade Minecraft Network — Lifesteal, DualFactions, PvP, and Survival on Java & Bedrock. Connect at play.mortalshade.fun."
+    />
+    <meta property="og:title" content="MortalShade — Minecraft Network" />
+    <meta
+      property="og:description"
+      content="Lifesteal, DualFactions, PvP, and Survival on Java & Bedrock. Connect at play.mortalshade.fun."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#09090B" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/mortalshade_442514fd.png"
+    />
+
+    <!-- Typography: Silkscreen (Minecraft small-caps HUD), Onest (Kage Editorial), JetBrains Mono (Ports & Counts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@300;400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Kage-Inspired Layered Monochrome Nocturnal Depth Canvas (Parallax Ridges + Scroll-Reactive Snow/Embers) -->
+    <canvas
+      id="atmosphere-canvas"
+      class="atmosphere-canvas"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- Top-Level Lightweight Pixel FX Canvas (Copy Sparks, Check-in Burst, Click Reticle) -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Desktop Subtle Pointer Reticle -->
+    <div id="cursor-reticle" class="cursor-reticle" aria-hidden="true"></div>
+
+    <!-- Ultra-Fast Split-Shutter Temple Preloader (< 0.6s) -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-shutter preloader-shutter-top"></div>
+      <div class="preloader-shutter preloader-shutter-bottom"></div>
+      <div class="preloader-seam"></div>
+      <div class="preloader-inner">
+        <img
+          src="/assets/aistudio/mortalshade_442514fd.png"
+          alt=""
+          width="64"
+          height="64"
+          class="pixel-art preloader-emblem"
+          decoding="async"
+        />
+        <div class="preloader-track">
+          <div id="preloader-bar" class="preloader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kage-Inspired Floating Chapter Odometer (Bottom-Left, Desktop >= 1180px) -->
+    <div class="chapter-hud" id="chapter-hud" aria-hidden="true">
+      <span class="mono-meta chapter-hud-num" id="chapter-hud-num">01 / 04</span>
+      <span class="chapter-hud-dash"></span>
+      <span class="hud-label chapter-hud-name" id="chapter-hud-name">THRESHOLD</span>
+    </div>
+
+    <!-- Kage-Inspired Vertical Chapter Rail (Desktop >= 1180px) -->
+    <aside class="chapter-rail" aria-label="Section Chapters">
+      <div class="chapter-rail-track" aria-hidden="true">
+        <div id="chapter-rail-fill" class="chapter-rail-fill"></div>
+      </div>
+      <nav class="chapter-rail-list">
+        <a
+          href="#top"
+          class="chapter-dot is-active"
+          data-chapter-link="top"
+          aria-label="Chapter 01: Threshold"
+        >
+          <span class="chapter-dot-mark" aria-hidden="true"></span>
+          <span class="chapter-dot-label">01 Threshold</span>
+        </a>
+        <a
+          href="#gamemodes"
+          class="chapter-dot"
+          data-chapter-link="gamemodes"
+          aria-label="Chapter 02: Realms"
+        >
+          <span class="chapter-dot-mark" aria-hidden="true"></span>
+          <span class="chapter-dot-label">02 Realms</span>
+        </a>
+        <a
+          href="#join"
+          class="chapter-dot"
+          data-chapter-link="join"
+          aria-label="Chapter 03: Gateway"
+        >
+          <span class="chapter-dot-mark" aria-hidden="true"></span>
+          <span class="chapter-dot-label">03 Gateway</span>
+        </a>
+        <a
+          href="#community"
+          class="chapter-dot"
+          data-chapter-link="community"
+          aria-label="Chapter 04: Sanctum"
+        >
+          <span class="chapter-dot-mark" aria-hidden="true"></span>
+          <span class="chapter-dot-label">04 Sanctum</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Top Navigation (Strict 3-Zone Contract) -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Single-line Brand Wordmark -->
+        <a href="#top" class="brand-lockup" aria-label="MortalShade Home">
+          <img
+            src="/assets/aistudio/mortalshade_442514fd.png"
+            alt="MortalShade crest"
+            width="28"
+            height="28"
+            class="pixel-art brand-emblem"
+          />
+          <span class="brand-name">MortalShade</span>
+        </a>
+
+        <!-- Zone 2: Clean Single-Line Navigation Links -->
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="#gamemodes" class="nav-link" data-nav-chapter="gamemodes"
+            >Gamemodes</a
+          >
+          <a href="#join" class="nav-link" data-nav-chapter="join"
+            >How to Join</a
+          >
+          <a href="#community" class="nav-link" data-nav-chapter="community"
+            >Community</a
+          >
+          <button
+            type="button"
+            class="nav-link nav-link-btn"
+            data-open-legal="rules"
+          >
+            Rules
+          </button>
+        </nav>
+
+        <!-- Zone 3: Single Primary Action + Mobile Menu Trigger -->
+        <div class="header-actions">
+          <a
+            href="https://invites.gg/mortalshade"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-bone btn-header-discord magnetic-btn"
+          >
+            <svg
+              class="icon-discord"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"
+              />
+            </svg>
+            <span>Discord</span>
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span class="menu-line menu-line-top"></span>
+            <span class="menu-line menu-line-bottom"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hairline 1px Scroll Progress Indicator -->
+      <div
+        id="scroll-progress"
+        class="scroll-progress"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Mobile Slide-Down Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <div class="container mobile-drawer-inner">
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <a href="#gamemodes" class="mobile-nav-link">Gamemodes</a>
+            <a href="#join" class="mobile-nav-link">How to Join</a>
+            <a href="#community" class="mobile-nav-link">Community</a>
+            <button
+              type="button"
+              class="mobile-nav-link mobile-nav-btn"
+              data-open-legal="rules"
+            >
+              Server Rules
+            </button>
+          </nav>
+
+          <div class="mobile-drawer-actions">
+            <button
+              type="button"
+              class="keycap-btn mobile-copy-ip"
+              data-copy="play.mortalshade.fun"
+              data-copy-label="Server IP"
+            >
+              <span class="hud-label">COPY IP</span>
+              <span class="mono-value">play.mortalshade.fun</span>
+            </button>
+            <a
+              href="https://invites.gg/mortalshade"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-bone btn-full"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"
+                />
+              </svg>
+              <span>Join Discord</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" data-chapter-section="top">
+      <!-- CHAPTER 01: STICKY CINEMATIC HERO RUNWAY (Kage-Inspired Camera Pull-Through) -->
+      <section class="hero-runway" id="hero-runway" aria-label="MortalShade Server Overview">
+        <div class="hero-sticky" id="hero-sticky">
+          <!-- Background Gameplay Video + Scroll-Scrubbed Camera Zoom & Vignette -->
+          <div class="hero-media" aria-hidden="true">
+            <video
+              id="hero-video"
+              class="hero-video"
+              src="/assets/aistudio/minecraft-northern-light.3840x2160_3b88641c.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="hero-vignette" id="hero-vignette"></div>
+
+            <!-- Kage-Inspired Monochrome Architectural Gate Pillars (Part Outward on Scroll) -->
+            <div class="temple-gate temple-gate-left" id="gate-left"></div>
+            <div class="temple-gate temple-gate-right" id="gate-right"></div>
+          </div>
+
+          <div class="container hero-content" id="hero-stage">
+            <!-- Live Server Status Readout (Unboxed Metadata, Real API) -->
+            <div
+              class="server-status hero-enter"
+              style="--enter-i: 0"
+              id="server-status"
+              role="status"
+              aria-live="polite"
+            >
+              <span
+                class="status-square"
+                id="status-dot"
+                data-state="loading"
+                aria-hidden="true"
+              ></span>
+              <span class="hud-text status-state" id="status-state"
+                >CHECKING SERVER</span
+              >
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="mono-meta" id="status-players"
+                >play.mortalshade.fun</span
+              >
+            </div>
+
+            <!-- Crisp Pixel-Art Emblem (Zero Drop-Shadow / Glow, Gentle Hover Tilt & Float) -->
+            <div class="hero-emblem-wrap hero-enter" style="--enter-i: 1">
+              <div class="emblem-float" id="hero-emblem-tilt">
+                <img
+                  src="/assets/aistudio/mortalshade_442514fd.png"
+                  alt="MortalShade pixel-art emblem"
+                  width="120"
+                  height="120"
+                  class="pixel-art hero-emblem"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+
+            <!-- Authoritative Editorial Title (Per-Character Kinetic Mask Reveal) -->
+            <h1 class="hero-title" id="hero-title" data-split-chars>MortalShade</h1>
+            <p class="hero-subtitle hero-enter" style="--enter-i: 3">
+              An unforgiving, finely tuned Minecraft network for Lifesteal,
+              DualFactions warfare, mechanical PvP, and long-term Survival on Java
+              &amp; Bedrock.
+            </p>
+
+            <!-- Tactile Keycap Copy-IP Bar + Bone-White Discord CTA -->
+            <div class="hero-actions hero-enter" style="--enter-i: 4">
+              <button
+                type="button"
+                id="hero-copy-ip"
+                class="keycap-btn hero-ip-btn magnetic-btn"
+                data-copy="play.mortalshade.fun"
+                data-copy-label="Server IP"
+                aria-label="Copy server IP play.mortalshade.fun"
+              >
+                <span class="keycap-meta">
+                  <span class="hud-label keycap-kicker">SERVER IP</span>
+                  <span class="mono-ip">play.mortalshade.fun</span>
+                </span>
+                <span class="keycap-action" aria-hidden="true">
+                  <span class="hud-copy-text" data-copy-state-text>COPY</span>
+                  <svg
+                    class="icon-copy"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="square"
+                    stroke-linejoin="miter"
+                  >
+                    <rect x="9" y="9" width="12" height="12"></rect>
+                    <path d="M5 15H3V3h12v2"></path>
+                  </svg>
+                  <svg
+                    class="icon-check"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    stroke-linejoin="miter"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+              </button>
+
+              <a
+                href="https://invites.gg/mortalshade"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-bone btn-hero-discord magnetic-btn"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"
+                  />
+                </svg>
+                <span>Join Discord</span>
+              </a>
+            </div>
+
+            <!-- Minimalist Inline Player Username Check-In Bar -->
+            <div class="checkin-bar hero-enter" style="--enter-i: 5" id="checkin-bar">
+              <!-- Form State -->
+              <form id="checkin-form" class="checkin-form" novalidate>
+                <label for="ign-input" class="hud-label checkin-prompt">
+                  PLAYER CHECK-IN
+                </label>
+
+                <div class="checkin-controls">
+                  <input
+                    type="text"
+                    id="ign-input"
+                    name="ign"
+                    class="checkin-input"
+                    placeholder="Enter Minecraft IGN (e.g. TheAsteroid)"
+                    maxlength="16"
+                    autocomplete="username"
+                    spellcheck="false"
+                    aria-describedby="checkin-error"
+                  />
+
+                  <div
+                    class="edition-toggle"
+                    role="radiogroup"
+                    aria-label="Minecraft Edition"
+                  >
+                    <button
+                      type="button"
+                      class="edition-opt is-active"
+                      data-edition-choice="java"
+                      aria-pressed="true"
+                    >
+                      Java
+                    </button>
+                    <button
+                      type="button"
+                      class="edition-opt"
+                      data-edition-choice="bedrock"
+                      aria-pressed="false"
+                    >
+                      Bedrock
+                    </button>
+                  </div>
+
+                  <button type="submit" class="btn-outline checkin-submit">
+                    Check In
+                  </button>
+                </div>
+                <p
+                  id="checkin-error"
+                  class="checkin-error"
+                  role="alert"
+                  hidden
+                ></p>
+              </form>
+
+              <!-- Checked-In Greeting State -->
+              <div id="checkin-greeting" class="checkin-greeting" hidden>
+                <div class="greeting-left">
+                  <div class="avatar-frame" id="player-avatar-wrap">
+                    <img
+                      id="player-avatar-img"
+                      class="pixel-art player-avatar"
+                      width="28"
+                      height="28"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                    />
+                    <svg
+                      id="player-avatar-fallback"
+                      class="avatar-fallback"
+                      width="28"
+                      height="28"
+                      viewBox="0 0 28 28"
+                      fill="none"
+                      aria-hidden="true"
+                      hidden
+                    >
+                      <rect width="28" height="28" fill="#18181C" />
+                      <rect x="4" y="4" width="20" height="5" fill="#32323A" />
+                      <rect x="7" y="12" width="4" height="3" fill="#ECEAE4" />
+                      <rect x="17" y="12" width="4" height="3" fill="#ECEAE4" />
+                      <rect x="11" y="17" width="6" height="3" fill="#8A8882" />
+                    </svg>
+                  </div>
+                  <div class="greeting-copy">
+                    <p id="greeting-message" class="hud-greeting"></p>
+                    <span id="greeting-edition" class="mono-meta"></span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  id="checkin-switch"
+                  class="btn-ghost-switch"
+                >
+                  Switch
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kage-Inspired Scroll Descent Cue -->
+          <a
+            href="#gamemodes"
+            id="hero-scroll-cue"
+            class="hero-scroll-cue"
+            aria-label="Scroll to explore realms"
+          >
+            <span class="hud-label scroll-cue-label">SCROLL TO ENTER</span>
+            <span class="scroll-cue-track" aria-hidden="true">
+              <span class="scroll-cue-line"></span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Kinetic Hairline Divider -->
+      <div class="chapter-divider" data-scrub-divider aria-hidden="true"></div>
+
+      <!-- CHAPTER 02: GAMEMODES (Scroll-Scrubbed 2x2 Architectural Plates) -->
+      <section
+        id="gamemodes"
+        data-chapter-section="gamemodes"
+        class="section section-gamemodes"
+        aria-labelledby="gamemodes-heading"
+      >
+        <div class="container">
+          <div class="section-header">
+            <p class="hud-label section-kicker" data-reveal="fade-blur" style="--stagger: 0">
+              CHAPTER 02 · THE REALMS
+            </p>
+            <h2
+              id="gamemodes-heading"
+              class="section-title"
+              data-split-words
+            >
+              Four realms. Zero distractions.
+            </h2>
+            <p class="section-lead" data-reveal="fade-blur" style="--stagger: 2">
+              Every gamemode on MortalShade is engineered around fair
+              competition, clean mechanics, and lasting progression — with no
+              paid advantages.
+            </p>
+          </div>
+
+          <!-- 2x2 Architectural Grid with Continuous Scroll Depth, 3D Hover Tilt & Corner Reticles -->
+          <div class="gamemodes-grid" id="gamemodes-grid">
+            <!-- 01. Lifesteal -->
+            <article
+              class="mode-cell sheen-surface tilt-card"
+              data-scrub-card
+              data-card-index="0"
+            >
+              <span class="cell-topline" aria-hidden="true"></span>
+              <span class="corner-tick ct-tl" aria-hidden="true"></span>
+              <span class="corner-tick ct-tr" aria-hidden="true"></span>
+              <span class="corner-tick ct-bl" aria-hidden="true"></span>
+              <span class="corner-tick ct-br" aria-hidden="true"></span>
+
+              <div class="mode-top">
+                <span class="mono-index">01</span>
+                <svg
+                  class="mode-icon mode-icon-draw"
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 20.5 4.2 12.7a5 5 0 0 1 0-7.1 5 5 0 0 1 7.1 0L12 6.3l.7-.7a5 5 0 0 1 7.1 0 5 5 0 0 1 0 7.1L12 20.5Z"
+                  />
+                  <path d="M12 10.5v4" />
+                  <path d="M10 12.5h4" />
+                </svg>
+              </div>
+              <h3 class="mode-title">Lifesteal</h3>
+              <p class="mode-desc">
+                Heart-stealing survival where kills permanently expand your max
+                health and every encounter carries real stakes.
+              </p>
+              <div class="mode-footer">
+                <p class="mode-meta">
+                  <span>Permanent Hearts</span>
+                  <span aria-hidden="true">·</span>
+                  <span>High-Stakes Combat</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Open Survival</span>
+                </p>
+                <button
+                  type="button"
+                  class="mode-toggle"
+                  aria-expanded="false"
+                  aria-controls="dossier-lifesteal"
+                >
+                  <span class="hud-label mode-toggle-text">INTEL</span>
+                  <span class="mode-toggle-plus" aria-hidden="true">+</span>
+                </button>
+              </div>
+              <div id="dossier-lifesteal" class="mode-drawer" aria-hidden="true">
+                <div class="mode-drawer-inner">
+                  <ul class="mode-dossier-list">
+                    <li>Eliminating rivals transfers a permanent heart directly to your health bar.</li>
+                    <li>Strict combat-tag enforcement keeps every encounter honest and decisive.</li>
+                    <li>Balanced crafting recipes for heart revives — zero paid shortcuts.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02. DualFactions -->
+            <article
+              class="mode-cell sheen-surface tilt-card"
+              data-scrub-card
+              data-card-index="1"
+            >
+              <span class="cell-topline" aria-hidden="true"></span>
+              <span class="corner-tick ct-tl" aria-hidden="true"></span>
+              <span class="corner-tick ct-tr" aria-hidden="true"></span>
+              <span class="corner-tick ct-bl" aria-hidden="true"></span>
+              <span class="corner-tick ct-br" aria-hidden="true"></span>
+
+              <div class="mode-top">
+                <span class="mono-index">02</span>
+                <svg
+                  class="mode-icon mode-icon-draw"
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3 4 6.5v5.8c0 4.6 3.4 7.7 8 9.2 4.6-1.5 8-4.6 8-9.2V6.5L12 3Z" />
+                  <path d="M12 3v18.5" />
+                  <path d="M8 10h2" />
+                  <path d="M14 14h2" />
+                </svg>
+              </div>
+              <h3 class="mode-title">DualFactions</h3>
+              <p class="mode-desc">
+                Two-sided faction warfare centered on territory control,
+                coordinated raids, base defense, and large-scale clashes.
+              </p>
+              <div class="mode-footer">
+                <p class="mode-meta">
+                  <span>Territory Control</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Coordinated Raids</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Base Defense</span>
+                </p>
+                <button
+                  type="button"
+                  class="mode-toggle"
+                  aria-expanded="false"
+                  aria-controls="dossier-dualfactions"
+                >
+                  <span class="hud-label mode-toggle-text">INTEL</span>
+                  <span class="mode-toggle-plus" aria-hidden="true">+</span>
+                </button>
+              </div>
+              <div id="dossier-dualfactions" class="mode-drawer" aria-hidden="true">
+                <div class="mode-drawer-inner">
+                  <ul class="mode-dossier-list">
+                    <li>Two opposing alliances contest strategic land claims and fortress borders.</li>
+                    <li>Scheduled siege windows keep raiding intense, tactical, and responsive.</li>
+                    <li>Dedicated base fortification mechanics with clean redstone performance.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03. PvP -->
+            <article
+              class="mode-cell sheen-surface tilt-card"
+              data-scrub-card
+              data-card-index="2"
+            >
+              <span class="cell-topline" aria-hidden="true"></span>
+              <span class="corner-tick ct-tl" aria-hidden="true"></span>
+              <span class="corner-tick ct-tr" aria-hidden="true"></span>
+              <span class="corner-tick ct-bl" aria-hidden="true"></span>
+              <span class="corner-tick ct-br" aria-hidden="true"></span>
+
+              <div class="mode-top">
+                <span class="mono-index">03</span>
+                <svg
+                  class="mode-icon mode-icon-draw"
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                  aria-hidden="true"
+                >
+                  <path d="M14.5 17.5 3 6V3h3l11.5 11.5" />
+                  <path d="m13 19 6-6" />
+                  <path d="m16 16 4 4" />
+                  <path d="M19 21 21 19" />
+                  <path d="M14.5 6.5 18 3h3v3l-3.5 3.5" />
+                  <path d="m5 14 4 4" />
+                  <path d="m7 17-3 3" />
+                  <path d="m3 19 2 2" />
+                </svg>
+              </div>
+              <h3 class="mode-title">PvP</h3>
+              <p class="mode-desc">
+                Low-latency duels, arenas, and responsive knockback tuning built
+                strictly for mechanical skill.
+              </p>
+              <div class="mode-footer">
+                <p class="mode-meta">
+                  <span>1v1 Duels</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Tuned Knockback</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Low Latency</span>
+                </p>
+                <button
+                  type="button"
+                  class="mode-toggle"
+                  aria-expanded="false"
+                  aria-controls="dossier-pvp"
+                >
+                  <span class="hud-label mode-toggle-text">INTEL</span>
+                  <span class="mode-toggle-plus" aria-hidden="true">+</span>
+                </button>
+              </div>
+              <div id="dossier-pvp" class="mode-drawer" aria-hidden="true">
+                <div class="mode-drawer-inner">
+                  <ul class="mode-dossier-list">
+                    <li>Instant 1v1 and party arena queues with consistent hit registration.</li>
+                    <li>Balanced kits across sword, axe, crystal, and classic duel formats.</li>
+                    <li>Strictly vanilla-legal clients monitored for pure mechanical skill.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04. Survival -->
+            <article
+              class="mode-cell sheen-surface tilt-card"
+              data-scrub-card
+              data-card-index="3"
+            >
+              <span class="cell-topline" aria-hidden="true"></span>
+              <span class="corner-tick ct-tl" aria-hidden="true"></span>
+              <span class="corner-tick ct-tr" aria-hidden="true"></span>
+              <span class="corner-tick ct-bl" aria-hidden="true"></span>
+              <span class="corner-tick ct-br" aria-hidden="true"></span>
+
+              <div class="mode-top">
+                <span class="mono-index">04</span>
+                <svg
+                  class="mode-icon mode-icon-draw"
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                  aria-hidden="true"
+                >
+                  <polygon points="12 3 21 9 18 9 18 20 6 20 6 9 3 9 12 3" />
+                  <path d="M10 20v-6h4v6" />
+                </svg>
+              </div>
+              <h3 class="mode-title">Survival</h3>
+              <p class="mode-desc">
+                Grounded multiplayer survival with player-driven progression,
+                land protection, and long-term builds.
+              </p>
+              <div class="mode-footer">
+                <p class="mode-meta">
+                  <span>Land Protection</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Player Progression</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Enduring Worlds</span>
+                </p>
+                <button
+                  type="button"
+                  class="mode-toggle"
+                  aria-expanded="false"
+                  aria-controls="dossier-survival"
+                >
+                  <span class="hud-label mode-toggle-text">INTEL</span>
+                  <span class="mode-toggle-plus" aria-hidden="true">+</span>
+                </button>
+              </div>
+              <div id="dossier-survival" class="mode-drawer" aria-hidden="true">
+                <div class="mode-drawer-inner">
+                  <ul class="mode-dossier-list">
+                    <li>Grief-protected land claims built for towns, megabases, and solo builds.</li>
+                    <li>Player-run trading economy updated cleanly for the latest Minecraft version.</li>
+                    <li>Long-horizon worlds designed to preserve community history.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kinetic Hairline Divider -->
+      <div class="chapter-divider" data-scrub-divider aria-hidden="true"></div>
+
+      <!-- CHAPTER 03: HOW TO JOIN (Scroll-Drawn Step Timeline + Scramble Decode Coordinates) -->
+      <section
+        id="join"
+        data-chapter-section="join"
+        class="section section-join"
+        aria-labelledby="join-heading"
+      >
+        <div class="container">
+          <div class="join-layout">
+            <!-- Left Column: Editorial Lead + Minimalist Tab Toggle -->
+            <div class="join-intro" id="join-intro">
+              <p class="hud-label section-kicker" data-reveal="fade-blur" style="--stagger: 0">
+                CHAPTER 03 · GATEWAY
+              </p>
+              <h2 id="join-heading" class="section-title" data-split-words>
+                Join on Java or Bedrock.
+              </h2>
+              <p class="section-lead" data-reveal="fade-blur" style="--stagger: 2">
+                Both editions share the same server address. Pick your platform
+                to view exact connection coordinates.
+              </p>
+
+              <div
+                class="join-tabs"
+                data-reveal="fade-blur"
+                style="--stagger: 3"
+                role="tablist"
+                aria-label="Minecraft Platform Selection"
+              >
+                <span class="join-tab-indicator" id="join-tab-indicator" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  id="tab-java"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-java"
+                  class="join-tab is-active"
+                  data-join-tab="java"
+                >
+                  Java Edition
+                </button>
+                <button
+                  type="button"
+                  id="tab-bedrock"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-bedrock"
+                  class="join-tab"
+                  data-join-tab="bedrock"
+                >
+                  Bedrock Edition
+                </button>
+              </div>
+
+              <p id="join-player-note" class="join-player-note" hidden></p>
+            </div>
+
+            <!-- Right Column: Architectural Specification Sheet -->
+            <div class="join-spec-card sheen-surface" id="join-spec-card">
+              <!-- Java Panel -->
+              <div
+                id="panel-java"
+                role="tabpanel"
+                aria-labelledby="tab-java"
+                class="join-panel is-panel-active"
+              >
+                <div class="spec-row">
+                  <div class="spec-info">
+                    <span class="hud-label spec-label">SERVER ADDRESS</span>
+                    <span class="mono-spec" data-decode-text="play.mortalshade.fun">play.mortalshade.fun</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-copy-inline"
+                    data-copy="play.mortalshade.fun"
+                    data-copy-label="Java Server Address"
+                  >
+                    <span data-copy-state-text>Copy</span>
+                  </button>
+                </div>
+
+                <div class="spec-row">
+                  <div class="spec-info">
+                    <span class="hud-label spec-label">SUPPORTED VERSIONS</span>
+                    <span class="mono-spec" data-decode-text="1.20.4 — Latest">1.20.4 — Latest</span>
+                  </div>
+                  <span class="spec-tag">Latest Minecraft · PC / macOS / Linux</span>
+                </div>
+
+                <div class="join-steps-wrap">
+                  <div class="steps-rail" aria-hidden="true">
+                    <div class="steps-rail-fill" data-steps-rail-fill></div>
+                  </div>
+                  <ol class="join-steps">
+                    <li data-step-item="0">
+                      <span class="mono-step">01</span>
+                      <span>
+                        Launch <strong>Minecraft: Java Edition</strong> and open
+                        <strong>Multiplayer</strong> from the title screen.
+                      </span>
+                    </li>
+                    <li data-step-item="1">
+                      <span class="mono-step">02</span>
+                      <span>
+                        Select <strong>Add Server</strong>, name it MortalShade,
+                        and enter <code>play.mortalshade.fun</code> as the Server
+                        Address.
+                      </span>
+                    </li>
+                    <li data-step-item="2">
+                      <span class="mono-step">03</span>
+                      <span>
+                        Click <strong>Done</strong> and connect to enter the main
+                        network hub.
+                      </span>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <!-- Bedrock Panel -->
+              <div
+                id="panel-bedrock"
+                role="tabpanel"
+                aria-labelledby="tab-bedrock"
+                class="join-panel"
+                hidden
+              >
+                <div class="spec-row">
+                  <div class="spec-info">
+                    <span class="hud-label spec-label">SERVER ADDRESS</span>
+                    <span class="mono-spec" data-decode-text="play.mortalshade.fun">play.mortalshade.fun</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-copy-inline"
+                    data-copy="play.mortalshade.fun"
+                    data-copy-label="Bedrock Server Address"
+                  >
+                    <span data-copy-state-text>Copy</span>
+                  </button>
+                </div>
+
+                <div class="spec-row">
+                  <div class="spec-info">
+                    <span class="hud-label spec-label">BEDROCK PORT</span>
+                    <span class="mono-spec" data-decode-text="19132">19132</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-copy-inline"
+                    data-copy="19132"
+                    data-copy-label="Bedrock Port"
+                  >
+                    <span data-copy-state-text>Copy</span>
+                  </button>
+                </div>
+
+                <div class="spec-row">
+                  <div class="spec-info">
+                    <span class="hud-label spec-label">SUPPORTED VERSIONS</span>
+                    <span class="mono-spec" data-decode-text="Latest Release">Latest Release</span>
+                  </div>
+                  <span class="spec-tag">Cross-Play · Windows / Mobile / Console</span>
+                </div>
+
+                <div class="join-steps-wrap">
+                  <div class="steps-rail" aria-hidden="true">
+                    <div class="steps-rail-fill" data-steps-rail-fill></div>
+                  </div>
+                  <ol class="join-steps">
+                    <li data-step-item="0">
+                      <span class="mono-step">01</span>
+                      <span>
+                        Open <strong>Minecraft: Bedrock Edition</strong>, click
+                        <strong>Play</strong>, and switch to the
+                        <strong>Servers</strong> tab.
+                      </span>
+                    </li>
+                    <li data-step-item="1">
+                      <span class="mono-step">02</span>
+                      <span>
+                        Scroll down to <strong>Add Server</strong>, enter
+                        <code>play.mortalshade.fun</code> and verify Port
+                        <code>19132</code>.
+                      </span>
+                    </li>
+                    <li data-step-item="2">
+                      <span class="mono-step">03</span>
+                      <span>
+                        Save the entry and join directly alongside Java and
+                        Bedrock players.
+                      </span>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kinetic Hairline Divider -->
+      <div class="chapter-divider" data-scrub-divider aria-hidden="true"></div>
+
+      <!-- CHAPTER 04: DISCORD COMMUNITY BANNER (Cinematic Aperture Reveal) -->
+      <section
+        id="community"
+        data-chapter-section="community"
+        class="section section-community"
+        aria-labelledby="community-heading"
+      >
+        <div class="container">
+          <div class="discord-banner sheen-surface" id="discord-banner">
+            <div class="banner-arch-grid" id="banner-arch-grid" aria-hidden="true"></div>
+            <span class="corner-tick ct-tl" aria-hidden="true"></span>
+            <span class="corner-tick ct-tr" aria-hidden="true"></span>
+            <span class="corner-tick ct-bl" aria-hidden="true"></span>
+            <span class="corner-tick ct-br" aria-hidden="true"></span>
+
+            <div class="discord-banner-copy">
+              <p class="hud-label section-kicker">CHAPTER 04 · SANCTUM</p>
+              <h2 id="community-heading" class="banner-title" data-split-words>
+                Stay sharp in the MortalShade Discord.
+              </h2>
+              <p class="banner-desc" data-reveal="fade-blur" style="--stagger: 1">
+                Follow changelogs, DualFactions war schedules, PvP tournaments,
+                staff announcements, and appeal tickets in one place.
+              </p>
+            </div>
+
+            <div class="discord-banner-cta" data-reveal="fade-blur" style="--stagger: 2">
+              <a
+                href="https://invites.gg/mortalshade"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-bone btn-banner-discord magnetic-btn"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"
+                  />
+                </svg>
+                <span>Open Discord</span>
+              </a>
+              <span class="mono-meta">invites.gg/mortalshade</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- QUIET EDITORIAL FOOTER -->
+    <footer class="site-footer" data-reveal="fade-blur" style="--stagger: 0">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <div class="footer-lockup">
+            <img
+              src="/assets/aistudio/mortalshade_442514fd.png"
+              alt="MortalShade crest"
+              width="22"
+              height="22"
+              class="pixel-art"
+            />
+            <span class="footer-name">MortalShade</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="mono-meta">play.mortalshade.fun</span>
+          </div>
+          <p class="footer-disclaimer">
+            Not an official Minecraft product. Not approved by or associated
+            with Mojang or Microsoft.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Legal and Rules">
+          <button
+            type="button"
+            class="footer-link-btn"
+            data-open-legal="rules"
+          >
+            Server Rules
+          </button>
+          <button
+            type="button"
+            class="footer-link-btn"
+            data-open-legal="terms"
+          >
+            Terms of Service
+          </button>
+          <button
+            type="button"
+            class="footer-link-btn"
+            data-open-legal="privacy"
+          >
+            Privacy Policy
+          </button>
+          <a
+            href="https://invites.gg/mortalshade"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link-btn"
+          >
+            Discord
+          </a>
+        </nav>
+      </div>
+
+      <div class="container footer-credit-bar">
+        <p class="footer-credit">Made by <span>TheAsteroid</span></p>
+      </div>
+    </footer>
+
+    <!-- LEGAL & RULES READER MODAL -->
+    <div
+      id="legal-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-sheet" role="document">
+        <div class="modal-header">
+          <div class="modal-tabs" role="tablist" aria-label="Legal Documents">
+            <button
+              type="button"
+              class="modal-tab"
+              role="tab"
+              data-legal-tab="rules"
+              aria-selected="false"
+            >
+              Server Rules
+            </button>
+            <button
+              type="button"
+              class="modal-tab"
+              role="tab"
+              data-legal-tab="terms"
+              aria-selected="false"
+            >
+              Terms of Service
+            </button>
+            <button
+              type="button"
+              class="modal-tab"
+              role="tab"
+              data-legal-tab="privacy"
+              aria-selected="false"
+            >
+              Privacy Policy
+            </button>
+          </div>
+          <button
+            type="button"
+            id="modal-close"
+            class="modal-close"
+            aria-label="Close document"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="square"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body" id="modal-scroll-body">
+          <div class="modal-title-row">
+            <h2 id="modal-title" class="modal-title"></h2>
+            <p id="modal-updated" class="mono-meta"></p>
+          </div>
+          <div id="modal-content" class="modal-prose"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MONOCHROME COPY TOAST -->
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    >
+      <span class="toast-check" aria-hidden="true">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="square"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </span>
+      <span id="toast-message" class="toast-text"></span>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
