@@ -66,7 +66,7 @@
 
     <!-- Kage-Inspired Floating Chapter Odometer (Bottom-Left, Desktop >= 1180px) -->
     <div class="chapter-hud" id="chapter-hud" aria-hidden="true">
-      <span class="mono-meta chapter-hud-num" id="chapter-hud-num">01 / 04</span>
+      <span class="mono-meta chapter-hud-num" id="chapter-hud-num">01 / 05</span>
       <span class="chapter-hud-dash"></span>
       <span class="hud-label chapter-hud-name" id="chapter-hud-name">THRESHOLD</span>
     </div>
@@ -105,13 +105,22 @@
           <span class="chapter-dot-label">03 Gateway</span>
         </a>
         <a
+          href="#staff"
+          class="chapter-dot"
+          data-chapter-link="staff"
+          aria-label="Chapter 04: Council"
+        >
+          <span class="chapter-dot-mark" aria-hidden="true"></span>
+          <span class="chapter-dot-label">04 Staff</span>
+        </a>
+        <a
           href="#community"
           class="chapter-dot"
           data-chapter-link="community"
-          aria-label="Chapter 04: Sanctum"
+          aria-label="Chapter 05: Sanctum"
         >
           <span class="chapter-dot-mark" aria-hidden="true"></span>
-          <span class="chapter-dot-label">04 Sanctum</span>
+          <span class="chapter-dot-label">05 Sanctum</span>
         </a>
       </nav>
     </aside>
@@ -131,13 +140,16 @@
           <span class="brand-name">MortalShade</span>
         </a>
 
-        <!-- Zone 2: Clean Single-Line Navigation Links -->
-        <nav class="primary-nav" aria-label="Primary Navigation">
+        <!-- Zone 2: Clean Single-Line Navigation Links with Sliding Ink Bar -->
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
           <a href="#gamemodes" class="nav-link" data-nav-chapter="gamemodes"
             >Gamemodes</a
           >
           <a href="#join" class="nav-link" data-nav-chapter="join"
             >How to Join</a
+          >
+          <a href="#staff" class="nav-link" data-nav-chapter="staff"
+            >Staff</a
           >
           <a href="#community" class="nav-link" data-nav-chapter="community"
             >Community</a
@@ -149,6 +161,11 @@
           >
             Rules
           </button>
+          <span
+            id="nav-active-bar"
+            class="nav-active-bar"
+            aria-hidden="true"
+          ></span>
         </nav>
 
         <!-- Zone 3: Single Primary Action + Mobile Menu Trigger -->
@@ -201,6 +218,7 @@
           <nav class="mobile-nav" aria-label="Mobile Navigation">
             <a href="#gamemodes" class="mobile-nav-link">Gamemodes</a>
             <a href="#join" class="mobile-nav-link">How to Join</a>
+            <a href="#staff" class="mobile-nav-link">Staff</a>
             <a href="#community" class="mobile-nav-link">Community</a>
             <button
               type="button"
@@ -292,9 +310,17 @@
               >
             </div>
 
-            <!-- Crisp Pixel-Art Emblem (Zero Drop-Shadow / Glow, Gentle Hover Tilt & Float) -->
+            <!-- Crisp Pixel-Art Emblem (Zero Drop-Shadow / Glow, Hairline Frame & Click Burst) -->
             <div class="hero-emblem-wrap hero-enter" style="--enter-i: 1">
-              <div class="emblem-float" id="hero-emblem-tilt">
+              <div
+                class="emblem-float"
+                id="hero-emblem-tilt"
+                title="MortalShade"
+              >
+                <span class="emblem-bracket eb-tl" aria-hidden="true"></span>
+                <span class="emblem-bracket eb-tr" aria-hidden="true"></span>
+                <span class="emblem-bracket eb-bl" aria-hidden="true"></span>
+                <span class="emblem-bracket eb-br" aria-hidden="true"></span>
                 <img
                   src="/assets/aistudio/mortalshade_442514fd.png"
                   alt="MortalShade pixel-art emblem"
@@ -390,17 +416,19 @@
                 </label>
 
                 <div class="checkin-controls">
-                  <input
-                    type="text"
-                    id="ign-input"
-                    name="ign"
-                    class="checkin-input"
-                    placeholder="Enter Minecraft IGN (e.g. TheAsteroid)"
-                    maxlength="16"
-                    autocomplete="username"
-                    spellcheck="false"
-                    aria-describedby="checkin-error"
-                  />
+                  <div class="checkin-input-wrap" id="checkin-input-wrap">
+                    <input
+                      type="text"
+                      id="ign-input"
+                      name="ign"
+                      class="checkin-input"
+                      placeholder="Enter Minecraft IGN (e.g. TheAsteroid)"
+                      maxlength="16"
+                      autocomplete="username"
+                      spellcheck="false"
+                      aria-describedby="checkin-error"
+                    />
+                  </div>
 
                   <div
                     class="edition-toggle"
@@ -508,6 +536,7 @@
         class="section section-gamemodes"
         aria-labelledby="gamemodes-heading"
       >
+        <span class="chapter-watermark" data-parallax-numeral aria-hidden="true">02</span>
         <div class="container">
           <div class="section-header">
             <p class="hud-label section-kicker" data-reveal="fade-blur" style="--stagger: 0">
@@ -809,6 +838,7 @@
         class="section section-join"
         aria-labelledby="join-heading"
       >
+        <span class="chapter-watermark" data-parallax-numeral aria-hidden="true">03</span>
         <div class="container">
           <div class="join-layout">
             <!-- Left Column: Editorial Lead + Minimalist Tab Toggle -->
@@ -1007,13 +1037,548 @@
       <!-- Kinetic Hairline Divider -->
       <div class="chapter-divider" data-scrub-divider aria-hidden="true"></div>
 
-      <!-- CHAPTER 04: DISCORD COMMUNITY BANNER (Cinematic Aperture Reveal) -->
+      <!-- CHAPTER 04: STAFF ROSTER (Minimalist Architectural Council Directory) -->
+      <section
+        id="staff"
+        data-chapter-section="staff"
+        class="section section-staff"
+        aria-labelledby="staff-heading"
+      >
+        <span class="chapter-watermark" data-parallax-numeral aria-hidden="true">04</span>
+        <div class="container">
+          <div class="staff-head">
+            <div class="section-header staff-header">
+              <p class="hud-label section-kicker" data-reveal="fade-blur" style="--stagger: 0">
+                CHAPTER 04 · THE COUNCIL
+              </p>
+              <h2 id="staff-heading" class="section-title" data-split-words>
+                The stewards behind the shade.
+              </h2>
+              <p class="section-lead" data-reveal="fade-blur" style="--stagger: 2">
+                Leadership, partners, and moderators maintaining fair play and
+                stability across every MortalShade realm.
+              </p>
+            </div>
+
+            <!-- Minimalist Role Group Filter -->
+            <div
+              class="staff-filters"
+              id="staff-filters"
+              role="tablist"
+              aria-label="Filter Staff by Group"
+              data-reveal="fade-blur"
+              style="--stagger: 2"
+            >
+              <button
+                type="button"
+                class="staff-filter-btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-staff-filter="all"
+              >
+                All <span class="mono-meta">12</span>
+              </button>
+              <button
+                type="button"
+                class="staff-filter-btn"
+                role="tab"
+                aria-selected="false"
+                data-staff-filter="leadership"
+              >
+                Leadership
+              </button>
+              <button
+                type="button"
+                class="staff-filter-btn"
+                role="tab"
+                aria-selected="false"
+                data-staff-filter="management"
+              >
+                Management
+              </button>
+              <button
+                type="button"
+                class="staff-filter-btn"
+                role="tab"
+                aria-selected="false"
+                data-staff-filter="moderation"
+              >
+                Moderation
+              </button>
+            </div>
+          </div>
+
+          <div class="staff-roster" id="staff-roster">
+            <!-- 01. Owner -->
+            <div class="staff-tier" data-staff-group="leadership" data-reveal="fade-blur" style="--stagger: 0">
+              <div class="staff-tier-label">
+                <span class="mono-index">01</span>
+                <h3 class="hud-label staff-role-heading is-gold">OWNER</h3>
+              </div>
+              <div class="staff-tier-grid">
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="SparrowVision"
+                  data-copy-label="Staff IGN"
+                  aria-label="Owner SparrowVision — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/SparrowVision/40"
+                      alt="SparrowVision skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>SV</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">SparrowVision</span>
+                    <span class="staff-sub mono-meta">Owner</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 02. Co-Owner -->
+            <div class="staff-tier" data-staff-group="leadership" data-reveal="fade-blur" style="--stagger: 1">
+              <div class="staff-tier-label">
+                <span class="mono-index">02</span>
+                <h3 class="hud-label staff-role-heading is-gold">CO-OWNER</h3>
+              </div>
+              <div class="staff-tier-grid">
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="NotKING__"
+                  data-copy-label="Staff IGN"
+                  aria-label="Co-Owner NotKING__ — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/NotKING__/40"
+                      alt="NotKING__ skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>NK</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">NotKING__</span>
+                    <span class="staff-sub mono-meta">Co-Owner</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 03. Partner -->
+            <div class="staff-tier" data-staff-group="leadership" data-reveal="fade-blur" style="--stagger: 2">
+              <div class="staff-tier-label">
+                <span class="mono-index">03</span>
+                <h3 class="hud-label staff-role-heading">PARTNER</h3>
+              </div>
+              <div class="staff-tier-grid">
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="kang"
+                  data-copy-label="Staff IGN"
+                  aria-label="Partner kang [Owner] — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/kang/40"
+                      alt="kang skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>KA</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">kang <span class="staff-bracket-tag">[Owner]</span></span>
+                    <span class="staff-sub mono-meta">Partner</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="Snygry"
+                  data-copy-label="Staff IGN"
+                  aria-label="Partner Snygry [Manager] — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/Snygry/40"
+                      alt="Snygry skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>SN</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">Snygry <span class="staff-bracket-tag">[Manager]</span></span>
+                    <span class="staff-sub mono-meta">Partner</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 04. Admin -->
+            <div class="staff-tier" data-staff-group="management" data-reveal="fade-blur" style="--stagger: 3">
+              <div class="staff-tier-label">
+                <span class="mono-index">04</span>
+                <h3 class="hud-label staff-role-heading">ADMIN</h3>
+              </div>
+              <div class="staff-tier-grid">
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="Jasimmmm"
+                  data-copy-label="Staff IGN"
+                  aria-label="Admin Jasimmmm — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/Jasimmmm/40"
+                      alt="Jasimmmm skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>JA</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">Jasimmmm</span>
+                    <span class="staff-sub mono-meta">Admin</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 05. Discord Manager -->
+            <div class="staff-tier" data-staff-group="management" data-reveal="fade-blur" style="--stagger: 4">
+              <div class="staff-tier-label">
+                <span class="mono-index">05</span>
+                <h3 class="hud-label staff-role-heading">DISCORD MANAGER</h3>
+              </div>
+              <div class="staff-tier-grid">
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="ItsKabir"
+                  data-copy-label="Staff IGN"
+                  aria-label="Discord Manager ItsKabir — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/ItsKabir/40"
+                      alt="ItsKabir skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>IK</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">ItsKabir</span>
+                    <span class="staff-sub mono-meta">Discord Manager</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 06. Senior Moderator -->
+            <div class="staff-tier" data-staff-group="moderation" data-reveal="fade-blur" style="--stagger: 5">
+              <div class="staff-tier-label">
+                <span class="mono-index">06</span>
+                <h3 class="hud-label staff-role-heading">SENIOR MODERATOR</h3>
+              </div>
+              <div class="staff-tier-grid">
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="PVP"
+                  data-copy-label="Staff IGN"
+                  aria-label="Senior Moderator PVP — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/PVP/40"
+                      alt="PVP skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>PV</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">PVP</span>
+                    <span class="staff-sub mono-meta">Senior Moderator</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="DevilBop"
+                  data-copy-label="Staff IGN"
+                  aria-label="Senior Moderator DevilBop — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/DevilBop/40"
+                      alt="DevilBop skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>DB</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">DevilBop</span>
+                    <span class="staff-sub mono-meta">Senior Moderator</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 07. Moderator -->
+            <div class="staff-tier" data-staff-group="moderation" data-reveal="fade-blur" style="--stagger: 6">
+              <div class="staff-tier-label">
+                <span class="mono-index">07</span>
+                <h3 class="hud-label staff-role-heading">MODERATOR</h3>
+              </div>
+              <div class="staff-tier-grid">
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="sharpness"
+                  data-copy-label="Staff IGN"
+                  aria-label="Moderator sharpness — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/sharpness/40"
+                      alt="sharpness skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>SH</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">sharpness</span>
+                    <span class="staff-sub mono-meta">Moderator</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="zebra_xd"
+                  data-copy-label="Staff IGN"
+                  aria-label="Moderator zebra_xd — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/zebra_xd/40"
+                      alt="zebra_xd skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>ZX</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">zebra_xd</span>
+                    <span class="staff-sub mono-meta">Moderator</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 08. Helper -->
+            <div class="staff-tier" data-staff-group="moderation" data-reveal="fade-blur" style="--stagger: 7">
+              <div class="staff-tier-label">
+                <span class="mono-index">08</span>
+                <h3 class="hud-label staff-role-heading">HELPER</h3>
+              </div>
+              <div class="staff-tier-grid">
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="anshu_9977"
+                  data-copy-label="Staff IGN"
+                  aria-label="Helper anshu_9977 — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/anshu_9977/40"
+                      alt="anshu_9977 skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>AN</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">anshu_9977</span>
+                    <span class="staff-sub mono-meta">Helper</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="staff-card sheen-surface"
+                  data-copy="not_senpai"
+                  data-copy-label="Staff IGN"
+                  aria-label="Helper not_senpai — click to copy IGN"
+                >
+                  <span class="cell-topline" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-tr" aria-hidden="true"></span>
+                  <span class="corner-tick ct-bl" aria-hidden="true"></span>
+                  <span class="corner-tick ct-br" aria-hidden="true"></span>
+                  <div class="staff-avatar-box">
+                    <img
+                      src="https://mc-heads.net/avatar/not_senpai/40"
+                      alt="not_senpai skin avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="pixel-art staff-avatar"
+                      data-staff-avatar
+                    />
+                    <span class="staff-avatar-fallback mono-meta" aria-hidden="true" hidden>NS</span>
+                  </div>
+                  <div class="staff-info">
+                    <span class="staff-ign">not_senpai</span>
+                    <span class="staff-sub mono-meta">Helper</span>
+                  </div>
+                  <span class="staff-copy-hint hud-label" data-copy-state-text>IGN</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kinetic Hairline Divider -->
+      <div class="chapter-divider" data-scrub-divider aria-hidden="true"></div>
+
+      <!-- CHAPTER 05: DISCORD COMMUNITY BANNER (Cinematic Aperture Reveal) -->
       <section
         id="community"
         data-chapter-section="community"
         class="section section-community"
         aria-labelledby="community-heading"
       >
+        <span class="chapter-watermark" data-parallax-numeral aria-hidden="true">05</span>
         <div class="container">
           <div class="discord-banner sheen-surface" id="discord-banner">
             <div class="banner-arch-grid" id="banner-arch-grid" aria-hidden="true"></div>
@@ -1023,7 +1588,7 @@
             <span class="corner-tick ct-br" aria-hidden="true"></span>
 
             <div class="discord-banner-copy">
-              <p class="hud-label section-kicker">CHAPTER 04 · SANCTUM</p>
+              <p class="hud-label section-kicker">CHAPTER 05 · SANCTUM</p>
               <h2 id="community-heading" class="banner-title" data-split-words>
                 Stay sharp in the MortalShade Discord.
               </h2>
@@ -1116,7 +1681,9 @@
       </div>
 
       <div class="container footer-credit-bar">
-        <p class="footer-credit">Made by <span>TheAsteroid</span></p>
+        <p class="footer-credit">
+          Made by <span class="footer-author" data-decode-hover="TheAsteroid">TheAsteroid</span>
+        </p>
       </div>
     </footer>
 

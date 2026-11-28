@@ -191,13 +191,45 @@ function initFxCanvas(): void {
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  // Subtle square ink pulse on desktop clicks
+  // Subtle square ink pulse on desktop clicks + whisper-minimal dust trail on brisk sweeps
   if (window.matchMedia('(pointer: fine)').matches) {
     window.addEventListener(
       'pointerdown',
       (e) => {
         if (e.button !== 0) return;
         spawnClickPulse(e.clientX, e.clientY);
+      },
+      { passive: true }
+    );
+
+    let lastDustX = -999;
+    let lastDustY = -999;
+    let lastDustTime = 0;
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        const now = performance.now();
+        const dx = e.clientX - lastDustX;
+        const dy = e.clientY - lastDustY;
+        const distSq = dx * dx + dy * dy;
+
+        if (now - lastDustTime > 42 && distSq > 900 && sparks.length < 48) {
+          lastDustTime = now;
+          lastDustX = e.clientX;
+          lastDustY = e.clientY;
+          sparks.push({
+            x: e.clientX + (Math.random() - 0.5) * 4,
+            y: e.clientY + (Math.random() - 0.5) * 4,
+            vx: dx * 0.012 + (Math.random() - 0.5) * 0.25,
+            vy: dy * 0.012 - 0.25 - Math.random() * 0.2,
+            size: 2,
+            life: 0,
+            maxLife: 18 + Math.floor(Math.random() * 8),
+            isGold: Math.random() < 0.22,
+          });
+          ensureFxLoop();
+        }
       },
       { passive: true }
     );
@@ -266,6 +298,9 @@ function initPreloader(): void {
 
   const markEntered = () => {
     document.body.classList.add('is-entered');
+    window.setTimeout(() => {
+      document.body.classList.add('is-title-ready');
+    }, 950);
   };
 
   if (!preloader) {
@@ -347,7 +382,19 @@ async function fetchServerStatus(): Promise<void> {
       const maxCount = data.players?.max;
 
       if (typeof onlineCount === 'number' && typeof maxCount === 'number') {
-        playersEl.textContent = `${onlineCount} / ${maxCount} players`;
+        if (prefersReducedMotion() || onlineCount === 0) {
+          playersEl.textContent = `${onlineCount} / ${maxCount} players`;
+        } else {
+          const start = performance.now();
+          const duration = 640;
+          const stepCount = (now: number) => {
+            const p = easeOutCubic((now - start) / duration);
+            const cur = Math.round(onlineCount * p);
+            playersEl.textContent = `${cur} / ${maxCount} players`;
+            if (p < 1) requestAnimationFrame(stepCount);
+          };
+          requestAnimationFrame(stepCount);
+        }
       } else if (typeof onlineCount === 'number') {
         playersEl.textContent = `${onlineCount} online`;
       } else {
@@ -799,6 +846,12 @@ function initPlayerCheckIn(): void {
       errorEl.textContent =
         'Enter a valid Minecraft IGN (3–16 letters, numbers, or underscores).';
       errorEl.hidden = false;
+      const inputWrap = document.getElementById('checkin-input-wrap');
+      if (inputWrap && !prefersReducedMotion()) {
+        inputWrap.classList.remove('is-invalid');
+        void inputWrap.offsetWidth;
+        inputWrap.classList.add('is-invalid');
+      }
       input.focus();
       return;
     }
@@ -895,9 +948,10 @@ function initLegalModal(): void {
 
     contentEl.replaceChildren();
 
-    doc.sections.forEach((sec) => {
+    doc.sections.forEach((sec, idx) => {
       const sectionEl = document.createElement('section');
       sectionEl.className = 'modal-prose-section';
+      sectionEl.style.setProperty('--sec-i', String(idx));
 
       const heading = document.createElement('h3');
       heading.textContent = sec.heading;
@@ -926,6 +980,7 @@ function initLegalModal(): void {
 
     const discordNote = document.createElement('section');
     discordNote.className = 'modal-prose-section';
+    discordNote.style.setProperty('--sec-i', String(doc.sections.length));
     const p = document.createElement('p');
     p.append('Official Discord: ');
     const link = document.createElement('a');
@@ -1008,6 +1063,9 @@ interface CardTiltState {
 const cardTiltMap = new WeakMap<HTMLElement, CardTiltState>();
 
 function initScrollChoreography(): void {
+  const siteHeader = document.getElementById('site-header');
+  const primaryNav = document.getElementById('primary-nav');
+  const navActiveBar = document.getElementById('nav-active-bar');
   const scrollProgressEl = document.getElementById('scroll-progress');
   const chapterRailFill = document.getElementById('chapter-rail-fill');
   const hudNum = document.getElementById('chapter-hud-num');
@@ -1023,6 +1081,7 @@ function initScrollChoreography(): void {
 
   const scrubDividers = document.querySelectorAll<HTMLElement>('[data-scrub-divider]');
   const scrubCards = document.querySelectorAll<HTMLElement>('[data-scrub-card]');
+  const parallaxNumerals = document.querySelectorAll<HTMLElement>('[data-parallax-numeral]');
 
   const joinSection = document.getElementById('join');
   const joinIntro = document.getElementById('join-intro');
@@ -1035,12 +1094,64 @@ function initScrollChoreography(): void {
 
   const chapterLinks = document.querySelectorAll<HTMLAnchorElement>('[data-chapter-link]');
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-chapter]');
+  const allNavItems = primaryNav
+    ? primaryNav.querySelectorAll<HTMLElement>('.nav-link')
+    : [];
+
+  let hoveredNavItem: HTMLElement | null = null;
+
+  const positionNavBar = (targetEl: HTMLElement | null) => {
+    if (!navActiveBar || !primaryNav) return;
+    if (!targetEl || targetEl.offsetWidth === 0) {
+      navActiveBar.classList.remove('is-visible');
+      return;
+    }
+    const navRect = primaryNav.getBoundingClientRect();
+    const itemRect = targetEl.getBoundingClientRect();
+    const left = itemRect.left - navRect.left;
+    navActiveBar.style.width = `${itemRect.width.toFixed(1)}px`;
+    navActiveBar.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
+    navActiveBar.classList.add('is-visible');
+  };
+
+  const syncNavActiveBar = () => {
+    if (hoveredNavItem) {
+      positionNavBar(hoveredNavItem);
+      return;
+    }
+    const current = Array.from(navLinks).find((l) => l.classList.contains('is-current')) ?? null;
+    positionNavBar(current);
+  };
+
+  allNavItems.forEach((item) => {
+    item.addEventListener('pointerenter', () => {
+      hoveredNavItem = item;
+      positionNavBar(item);
+    });
+    item.addEventListener('focus', () => {
+      hoveredNavItem = item;
+      positionNavBar(item);
+    });
+  });
+
+  if (primaryNav) {
+    primaryNav.addEventListener('pointerleave', () => {
+      hoveredNavItem = null;
+      syncNavActiveBar();
+    });
+    primaryNav.addEventListener('focusout', () => {
+      hoveredNavItem = null;
+      syncNavActiveBar();
+    });
+    window.addEventListener('resize', syncNavActiveBar, { passive: true });
+  }
 
   const chapters = [
-    { id: 'top', num: '01 / 04', name: 'THRESHOLD', el: heroRunway },
-    { id: 'gamemodes', num: '02 / 04', name: 'THE REALMS', el: document.getElementById('gamemodes') },
-    { id: 'join', num: '03 / 04', name: 'GATEWAY', el: joinSection },
-    { id: 'community', num: '04 / 04', name: 'SANCTUM', el: document.getElementById('community') },
+    { id: 'top', num: '01 / 05', name: 'THRESHOLD', el: heroRunway },
+    { id: 'gamemodes', num: '02 / 05', name: 'THE REALMS', el: document.getElementById('gamemodes') },
+    { id: 'join', num: '03 / 05', name: 'GATEWAY', el: joinSection },
+    { id: 'staff', num: '04 / 05', name: 'THE COUNCIL', el: document.getElementById('staff') },
+    { id: 'community', num: '05 / 05', name: 'SANCTUM', el: document.getElementById('community') },
   ];
 
   const cardDrawn = new WeakSet<HTMLElement>();
@@ -1095,6 +1206,7 @@ function initScrollChoreography(): void {
       navLinks.forEach((link) => {
         link.classList.toggle('is-current', link.dataset.navChapter === activeChapterId);
       });
+      syncNavActiveBar();
 
       if (hudNum && hudName) {
         hudName.classList.add('is-switching');
@@ -1140,6 +1252,10 @@ function initScrollChoreography(): void {
     if (chapterRailFill) {
       const railScale = Math.max(0.05, sharedScrollProgress);
       chapterRailFill.style.transform = `scaleY(${railScale.toFixed(4)})`;
+    }
+
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', currentY > 36);
     }
 
     updateActiveChapter(currentY);
@@ -1289,6 +1405,16 @@ function initScrollChoreography(): void {
           bannerGrid.style.transform = `translate3d(0, ${(p * -52).toFixed(1)}px, 0)`;
         }
       }
+
+      // Monumental Chapter Watermark Numerals Parallax
+      parallaxNumerals.forEach((numeral) => {
+        const parent = numeral.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        if (rect.bottom < -100 || rect.top > vh + 100) return;
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        numeral.style.transform = `translate3d(0, ${(centerOffset * -68).toFixed(1)}px, 0)`;
+      });
     }
 
     rafId = requestAnimationFrame(renderFrame);
@@ -1379,11 +1505,26 @@ function initAtmosphereCanvas(): void {
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
+  let rawPointerX = -1000;
+  let rawPointerY = -1000;
+  let smoothRawX = -1000;
+  let smoothRawY = -1000;
+  let hasFinePointer = false;
+
   window.addEventListener(
     'pointermove',
     (e) => {
       targetPointerX = (e.clientX / Math.max(1, width) - 0.5) * 38;
       targetPointerY = (e.clientY / Math.max(1, height) - 0.5) * 22;
+      if (e.pointerType === 'mouse') {
+        rawPointerX = e.clientX;
+        rawPointerY = e.clientY;
+        if (!hasFinePointer) {
+          hasFinePointer = true;
+          smoothRawX = rawPointerX;
+          smoothRawY = rawPointerY;
+        }
+      }
     },
     { passive: true }
   );
@@ -1425,6 +1566,26 @@ function initAtmosphereCanvas(): void {
 
     pointerX += (targetPointerX - pointerX) * 0.06;
     pointerY += (targetPointerY - pointerY) * 0.06;
+
+    // 0. Whisper-subtle architectural orthogonal pointer guide hairlines (Desktop)
+    if (hasFinePointer && width >= 1024) {
+      smoothRawX += (rawPointerX - smoothRawX) * 0.14;
+      smoothRawY += (rawPointerY - smoothRawY) * 0.14;
+      const gx = Math.round(smoothRawX) + 0.5;
+      const gy = Math.round(smoothRawY) + 0.5;
+
+      ctx.strokeStyle = 'rgba(236, 234, 228, 0.032)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, height);
+      ctx.moveTo(0, gy);
+      ctx.lineTo(width, gy);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.28)';
+      ctx.fillRect(Math.round(smoothRawX) - 1, Math.round(smoothRawY) - 1, 3, 3);
+    }
 
     // 1. Occasional crisp monochrome shooting star across upper sky
     starCooldown -= 1;
@@ -1612,7 +1773,55 @@ function initPointerDetails(): void {
     heroRunway.addEventListener('pointerleave', () => {
       emblemTilt.style.transform = '';
     });
+    emblemTilt.addEventListener('click', () => {
+      const rect = emblemTilt.getBoundingClientRect();
+      spawnPixelBurst(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+        18,
+        -2.2
+      );
+    });
   }
+
+  // Hero title character hover wave
+  const heroTitle = document.getElementById('hero-title');
+  if (heroTitle) {
+    const chars = Array.from(heroTitle.querySelectorAll<HTMLElement>('.char-inner'));
+    const clearWave = () => {
+      chars.forEach((c) => {
+        c.classList.remove('is-wave-peak', 'is-wave-near');
+      });
+    };
+
+    chars.forEach((charEl, idx) => {
+      charEl.addEventListener('pointerenter', () => {
+        if (!document.body.classList.contains('is-title-ready')) return;
+        clearWave();
+        charEl.classList.add('is-wave-peak');
+        if (chars[idx - 1]) chars[idx - 1].classList.add('is-wave-near');
+        if (chars[idx + 1]) chars[idx + 1].classList.add('is-wave-near');
+      });
+    });
+
+    heroTitle.addEventListener('pointerleave', clearWave);
+  }
+
+  // Crisp monospace hover decode on elements like "TheAsteroid"
+  const hoverDecodeEls = document.querySelectorAll<HTMLElement>('[data-decode-hover]');
+  hoverDecodeEls.forEach((el) => {
+    const target = el.dataset.decodeHover ?? el.textContent ?? '';
+    el.dataset.decodeText = target;
+    let cooling = false;
+    el.addEventListener('pointerenter', () => {
+      if (cooling) return;
+      cooling = true;
+      decodeMonoText(el);
+      window.setTimeout(() => {
+        cooling = false;
+      }, 420);
+    });
+  });
 
   const reticle = document.getElementById('cursor-reticle');
   if (!reticle) return;
@@ -1803,6 +2012,55 @@ function initScrollEnterCue(): void {
 }
 
 /* ============================================================================
+   15. Staff Section Filter Tabs & Pixel Avatar Fallbacks
+   ============================================================================ */
+function initStaffSection(): void {
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-staff-filter]');
+  const tiers = document.querySelectorAll<HTMLElement>('.staff-tier');
+  const avatars = document.querySelectorAll<HTMLImageElement>('[data-staff-avatar]');
+
+  avatars.forEach((img) => {
+    const fallback = img.nextElementSibling as HTMLElement | null;
+    if (!fallback) return;
+
+    const showFallback = () => {
+      img.hidden = true;
+      fallback.hidden = false;
+    };
+
+    img.addEventListener('error', showFallback);
+    if (img.complete && img.naturalWidth === 0) {
+      showFallback();
+    }
+  });
+
+  if (!filterBtns.length || !tiers.length) return;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.staffFilter ?? 'all';
+
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+
+      tiers.forEach((tier) => {
+        const matches = group === 'all' || tier.dataset.staffGroup === group;
+        tier.hidden = !matches;
+        if (matches && !prefersReducedMotion()) {
+          tier.classList.add('is-visible');
+          tier.classList.remove('is-filter-in');
+          void tier.offsetWidth;
+          tier.classList.add('is-filter-in');
+        }
+      });
+    });
+  });
+}
+
+/* ============================================================================
    Bootstrap
    ============================================================================ */
 function boot(): void {
@@ -1811,6 +2069,7 @@ function boot(): void {
   initPreloader();
   initRealmDossiers();
   initJoinTabs();
+  initStaffSection();
   initCopyButtons();
   initPlayerCheckIn();
   initMobileMenu();

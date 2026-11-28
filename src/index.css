@@ -190,11 +190,30 @@ main,
     opacity: 1;
   }
 
+  .cursor-reticle::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    margin: -1.5px 0 0 -1.5px;
+    background-color: rgba(236, 234, 228, 0.55);
+    transition:
+      background-color 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
   .cursor-reticle.is-active {
     width: 38px;
     height: 38px;
     margin: -19px 0 0 -19px;
     border-color: var(--accent);
+  }
+
+  .cursor-reticle.is-active::before {
+    background-color: var(--accent);
+    transform: scale(1.35);
   }
 }
 
@@ -266,7 +285,7 @@ main,
   .chapter-rail-track {
     position: relative;
     width: 1px;
-    height: 136px;
+    height: 172px;
     background-color: var(--border-hairline);
     overflow: hidden;
     order: 2;
@@ -407,6 +426,27 @@ body.is-entered .char-inner {
   filter: blur(0);
 }
 
+body.is-title-ready .hero-title .char-mask {
+  overflow: visible;
+}
+
+body.is-title-ready .hero-title .char-inner {
+  transition:
+    transform 320ms var(--ease-cinematic),
+    color 240ms var(--ease-out);
+  transition-delay: 0ms;
+  cursor: default;
+}
+
+body.is-title-ready .hero-title .char-inner.is-wave-peak {
+  transform: translate3d(0, -7px, 0);
+  color: var(--accent);
+}
+
+body.is-title-ready .hero-title .char-inner.is-wave-near {
+  transform: translate3d(0, -3px, 0);
+}
+
 .word-inner {
   display: inline-block;
   opacity: 0;
@@ -544,6 +584,14 @@ body.is-entered .char-inner {
   z-index: 50;
   background-color: var(--bg-canvas);
   border-bottom: 1px solid var(--border-hairline);
+  transition:
+    background-color 260ms var(--ease-out),
+    border-color 260ms var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(9, 9, 11, 0.94);
+  border-bottom-color: var(--border-keycap);
 }
 
 .scroll-progress {
@@ -565,6 +613,11 @@ body.is-entered .char-inner {
   justify-content: space-between;
   gap: 24px;
   height: var(--header-height);
+  transition: height 260ms var(--ease-cinematic);
+}
+
+.site-header.is-scrolled .header-inner {
+  height: 56px;
 }
 
 .brand-lockup {
@@ -579,6 +632,11 @@ body.is-entered .char-inner {
   width: 28px;
   height: 28px;
   flex-shrink: 0;
+  transition: transform 240ms var(--ease-cinematic);
+}
+
+.brand-lockup:hover .brand-emblem {
+  transform: translateY(-2px);
 }
 
 .brand-name {
@@ -589,9 +647,31 @@ body.is-entered .char-inner {
 }
 
 .primary-nav {
+  position: relative;
   display: none;
   align-items: center;
   gap: 28px;
+}
+
+.nav-active-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background-color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, width, opacity;
+  transition:
+    transform 340ms var(--ease-cinematic),
+    width 340ms var(--ease-cinematic),
+    opacity 200ms var(--ease-out);
+}
+
+.nav-active-bar.is-visible {
+  opacity: 1;
 }
 
 .nav-link {
@@ -605,28 +685,10 @@ body.is-entered .char-inner {
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--text-primary);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 240ms var(--ease-out);
-}
-
 .nav-link:hover,
 .nav-link:focus-visible,
 .nav-link.is-current {
   color: var(--text-primary);
-}
-
-.nav-link:hover::after,
-.nav-link.is-current::after {
-  transform: scaleX(1);
 }
 
 .header-actions {
@@ -939,6 +1001,7 @@ body.is-entered .hero-enter {
 }
 
 .status-square {
+  position: relative;
   width: 7px;
   height: 7px;
   background-color: var(--text-muted);
@@ -947,6 +1010,27 @@ body.is-entered .hero-enter {
 
 .status-square[data-state="online"] {
   background-color: var(--accent);
+}
+
+.status-square[data-state="online"]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  animation: statusSquarePing 2.8s var(--ease-cinematic) infinite;
+}
+
+@keyframes statusSquarePing {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  70%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
 }
 
 .status-square[data-state="offline"] {
@@ -958,15 +1042,79 @@ body.is-entered .hero-enter {
   color: var(--text-primary);
 }
 
-/* Pixel-Art Emblem with Gentle Floating Cadence (Zero Glow) */
+/* Pixel-Art Emblem with Hairline Corner Brackets & Gentle Floating Cadence (Zero Glow) */
 .hero-emblem-wrap {
   margin-bottom: 18px;
   perspective: 800px;
 }
 
 .emblem-float {
+  position: relative;
+  padding: 10px;
+  cursor: pointer;
   will-change: transform;
   transition: transform 220ms var(--ease-out);
+}
+
+.emblem-bracket {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  opacity: 0.42;
+  transition:
+    transform 320ms var(--ease-cinematic),
+    opacity 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+}
+
+.eb-tl {
+  top: 0;
+  left: 0;
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
+.eb-tr {
+  top: 0;
+  right: 0;
+  border-top: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+
+.eb-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
+.eb-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+
+.emblem-float:hover .emblem-bracket {
+  opacity: 0.95;
+  border-color: var(--accent);
+}
+
+.emblem-float:hover .eb-tl {
+  transform: translate(-4px, -4px);
+}
+
+.emblem-float:hover .eb-tr {
+  transform: translate(4px, -4px);
+}
+
+.emblem-float:hover .eb-bl {
+  transform: translate(-4px, 4px);
+}
+
+.emblem-float:hover .eb-br {
+  transform: translate(4px, 4px);
 }
 
 @keyframes emblemDrift {
@@ -1051,6 +1199,38 @@ body.is-entered .hero-enter {
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.keycap-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -38%;
+  width: 30%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(236, 234, 228, 0.065) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg) translateX(0);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.keycap-btn:hover::before {
+  opacity: 1;
+  animation: keycapSheen 760ms var(--ease-cinematic) forwards;
+}
+
+@keyframes keycapSheen {
+  from {
+    transform: skewX(-18deg) translateX(0);
+  }
+  to {
+    transform: skewX(-18deg) translateX(520%);
+  }
 }
 
 .keycap-btn::after,
@@ -1352,8 +1532,54 @@ body.is-entered .hero-enter {
   }
 }
 
+.checkin-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.checkin-input-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transform-origin: center center;
+  transform: scaleX(0);
+  pointer-events: none;
+  transition: transform 280ms var(--ease-cinematic);
+}
+
+.checkin-input-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+
+.checkin-input-wrap.is-invalid {
+  animation: inputShake 320ms var(--ease-out);
+}
+
+@keyframes inputShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(-5px);
+  }
+  48% {
+    transform: translateX(4px);
+  }
+  74% {
+    transform: translateX(-2px);
+  }
+}
+
 .checkin-input {
   flex: 1;
+  width: 100%;
   min-width: 0;
   min-height: 44px;
   padding: 10px 14px;
@@ -1370,7 +1596,7 @@ body.is-entered .hero-enter {
 
 .checkin-input:focus {
   outline: none;
-  border-color: var(--text-primary);
+  border-color: var(--border-strong);
 }
 
 .edition-toggle {
@@ -1523,12 +1749,35 @@ body.is-entered .hero-enter {
 .section {
   position: relative;
   padding-block: 96px;
+  overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .section {
     padding-block: 144px;
   }
+}
+
+/* Monumental Low-Contrast Parallax Chapter Numerals */
+.chapter-watermark {
+  position: absolute;
+  top: 44px;
+  right: max(16px, calc((100vw - var(--container-max)) / 2));
+  font-family: var(--font-mono);
+  font-size: clamp(6rem, 15vw, 13rem);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: rgba(236, 234, 228, 0.028);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-header {
@@ -2150,7 +2399,275 @@ body.is-entered .hero-enter {
 }
 
 /* ==========================================================================
-   Chapter 04: Discord Community Sanctum (Scroll Aperture + Scan Sweep)
+   Chapter 04: The Council — Minimalist Staff Roster
+   ========================================================================== */
+.staff-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 52px;
+}
+
+.staff-header {
+  margin-bottom: 0;
+}
+
+@media (min-width: 900px) {
+  .staff-head {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 32px;
+  }
+}
+
+.staff-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.staff-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  position: relative;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.staff-filter-btn + .staff-filter-btn {
+  border-left: 1px solid var(--border-hairline);
+}
+
+.staff-filter-btn:hover {
+  color: var(--text-primary);
+}
+
+.staff-filter-btn.is-active {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.staff-roster {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.staff-tier {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px 32px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: opacity 280ms var(--ease-out);
+}
+
+.staff-tier.is-filter-in {
+  animation: staffTierIn 340ms var(--ease-cinematic);
+}
+
+@keyframes staffTierIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .staff-tier {
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    padding-block: 26px;
+  }
+}
+
+.staff-tier-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.staff-role-heading {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+.staff-role-heading.is-gold {
+  color: var(--accent);
+}
+
+.staff-tier-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .staff-tier-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+}
+
+.staff-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition:
+    transform 240ms var(--ease-cinematic),
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.staff-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.staff-card:hover {
+  transform: translateY(-2px);
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+.staff-card:hover .cell-topline {
+  transform: scaleX(1);
+}
+
+.staff-card:hover .corner-tick {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.staff-card.is-copying {
+  transform: translateY(1px) scale(0.99);
+  border-color: var(--border-strong);
+}
+
+.staff-card.is-copying::after {
+  animation: copyPauseSweep 220ms var(--ease-cinematic) forwards;
+}
+
+.staff-card.is-copied {
+  border-color: var(--accent);
+}
+
+.staff-avatar-box {
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border: 1px solid var(--border-keycap);
+  background-color: var(--bg-canvas);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    border-color 220ms var(--ease-out),
+    transform 260ms var(--ease-cinematic);
+}
+
+.staff-card:hover .staff-avatar-box {
+  border-color: var(--accent);
+  transform: scale(1.04);
+}
+
+.staff-avatar {
+  width: 38px;
+  height: 38px;
+}
+
+.staff-avatar-fallback {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.staff-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.staff-ign {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.staff-bracket-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-left: 4px;
+}
+
+.staff-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.staff-copy-hint {
+  font-size: 0.5625rem;
+  color: var(--text-muted);
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition:
+    opacity 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.staff-card:hover .staff-copy-hint {
+  opacity: 1;
+  color: var(--text-primary);
+}
+
+.staff-card.is-copied .staff-copy-hint {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Chapter 05: Discord Community Sanctum (Scroll Aperture + Scan Sweep)
    ========================================================================== */
 .discord-banner {
   position: relative;
@@ -2369,6 +2886,15 @@ body.is-entered .hero-enter {
   color: var(--text-primary);
 }
 
+.footer-author {
+  cursor: default;
+  transition: color 200ms var(--ease-out);
+}
+
+.footer-author:hover {
+  color: var(--accent);
+}
+
 /* ==========================================================================
    Instant-Opening Legal & Rules Reader Modal
    ========================================================================== */
@@ -2514,6 +3040,20 @@ body.is-entered .hero-enter {
   font-size: 0.9375rem;
   font-weight: 300;
   line-height: 1.72;
+}
+
+.modal-prose-section {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: modalProseIn 360ms var(--ease-cinematic) forwards;
+  animation-delay: calc(var(--sec-i, 0) * 55ms);
+}
+
+@keyframes modalProseIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .modal-prose-section h3 {
@@ -2663,6 +3203,11 @@ body.is-entered .hero-enter {
 
   .emblem-float,
   .hero-emblem,
+  .emblem-bracket,
+  .status-square::after,
+  .keycap-btn::before,
+  .checkin-input-wrap,
+  .nav-active-bar,
   .preloader,
   .preloader-shutter,
   .hero-enter,
@@ -2671,9 +3216,12 @@ body.is-entered .hero-enter {
   [data-reveal],
   .mode-drawer,
   .mode-dossier-list li,
+  .staff-tier,
+  .staff-card,
   .discord-banner::after,
   .modal-backdrop,
   .modal-sheet,
+  .modal-prose-section,
   .mobile-drawer,
   .toast,
   .join-panel {
@@ -2684,6 +3232,7 @@ body.is-entered .hero-enter {
   .hero-enter,
   .char-inner,
   .word-inner,
+  .modal-prose-section,
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
